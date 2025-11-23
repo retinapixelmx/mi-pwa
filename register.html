@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Mi PWA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#2196F3">
+</head>
+<body>
+    <header>
+        <h1>Registro de Usuario</h1>
+    </header>
+    
+    <main>
+        <form id="register-form">
+            <input type="text" id="nombre" placeholder="Nombre" required>
+            <input type="text" id="apellido_paterno" placeholder="Apellido Paterno" required>
+            <input type="text" id="apellido_materno" placeholder="Apellido Materno" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="tel" id="celular" placeholder="Celular" required>
+            <input type="password" id="password" placeholder="Contraseña" required>
+            <button type="submit">Registrarse</button>
+        </form>
+        
+        <p><a href="login.html">¿Ya tienes cuenta? Inicia sesión</a></p>
+        <div id="message"></div>
+    </main>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

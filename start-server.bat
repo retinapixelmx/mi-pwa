@@ -1,0 +1,3 @@
+@echo off
+echo Iniciando servidor de base de datos...
+python server.py

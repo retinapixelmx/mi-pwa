@@ -1,0 +1,289 @@
+# DESCRIPCIÓN DEL PROYECTO PWA
+# Mi Primera PWA - Aplicación Web Progresiva con Autenticación Biométrica y Escaneo QR
+
+## RESUMEN DEL PROYECTO
+Aplicación web progresiva (PWA) desarrollada con tecnologías web estándar que incluye:
+- Sistema de autenticación con registro/login
+- Autenticación biométrica (huella dactilar)
+- Escaneo de códigos QR con geolocalización
+- Base de datos MySQL para persistencia
+- Funcionalidades offline y capacidad de instalación
+
+## TECNOLOGÍAS UTILIZADAS
+
+### Frontend
+- HTML5 (estructura semántica)
+- CSS3 (estilos y responsive design)
+- JavaScript ES6+ (lógica de aplicación)
+- WebAuthn API (autenticación biométrica)
+- MediaDevices API (acceso a cámara)
+- Geolocation API (ubicación GPS)
+- Service Worker API (cache y offline)
+- Web App Manifest (instalación PWA)
+
+### Backend
+- Python 3.x (servidor HTTP)
+- MySQL 8.0+ (base de datos)
+- HTTP Server nativo de Python
+
+### Librerías Externas
+- jsQR v1.4.0 (decodificación de códigos QR)
+- mysql-connector-python (conexión MySQL)
+
+## ESTRUCTURA DEL PROYECTO
+
+mi-pwa/
+├── css/
+│   └── style.css                    # Estilos CSS principales
+├── images/
+│   ├── icon-192.png                 # Icono PWA 192x192px
+│   └── icon-512.png                 # Icono PWA 512x512px
+├── js/
+│   ├── app.js                       # Lógica principal de la aplicación
+│   └── auth.js                      # Sistema de autenticación
+├── admin.html                       # Panel administrativo
+├── biometric.html                   # Configuración de huella dactilar
+├── index.html                       # Página principal de la aplicación
+├── login.html                       # Página de inicio de sesión
+├── manifest.json                    # Manifiesto PWA
+├── qr_database.db                   # Base de datos SQLite (fallback)
+├── README.md                        # Documentación del proyecto
+├── register.html                    # Página de registro de usuarios
+├── requirements.txt                 # Dependencias Python
+├── server.py                        # Servidor backend Python
+├── setup_mysql.sql                 # Script de configuración MySQL
+├── setup.bat                        # Script de instalación Windows
+├── start-server.bat                 # Script de inicio del servidor
+└── sw.js                           # Service Worker para PWA
+
+## DESCRIPCIÓN DETALLADA DE ARCHIVOS
+
+### ARCHIVOS HTML
+
+**index.html**
+- Funcionalidad: Página principal de la aplicación
+- Tecnología: HTML5 + JavaScript
+- Características:
+  * Interfaz de usuario autenticado
+  * Botón de escaneo QR
+  * Visualización de registros
+  * Botón de instalación PWA
+  * Información del usuario logueado
+
+**login.html**
+- Funcionalidad: Página de autenticación
+- Tecnología: HTML5 + JavaScript
+- Características:
+  * Formulario de login tradicional
+  * Botón de autenticación biométrica
+  * Enlace a registro de usuarios
+  * Validación de credenciales
+
+**register.html**
+- Funcionalidad: Registro de nuevos usuarios
+- Tecnología: HTML5 + JavaScript
+- Características:
+  * Formulario completo de registro
+  * Campos: nombre, apellidos, email, celular, contraseña
+  * Validación de datos
+  * Integración con base de datos
+
+**biometric.html**
+- Funcionalidad: Configuración de huella dactilar
+- Tecnología: HTML5 + WebAuthn API
+- Características:
+  * Registro de credenciales biométricas
+  * Habilitación/deshabilitación de huella
+  * Integración con WebAuthn API
+
+**admin.html**
+- Funcionalidad: Panel administrativo
+- Tecnología: HTML5 + JavaScript
+- Características:
+  * Gestión de usuarios y registros
+  * Visualización de datos administrativos
+
+### ARCHIVOS JAVASCRIPT
+
+**js/auth.js**
+- Funcionalidad: Sistema completo de autenticación
+- Tecnología: JavaScript ES6+ + WebAuthn API
+- Características:
+  * Registro de usuarios con validación
+  * Login tradicional con email/contraseña
+  * Autenticación biométrica (WebAuthn)
+  * Gestión de sesiones con localStorage
+  * Hash de contraseñas (SHA256)
+  * Manejo de credenciales biométricas
+  * Verificación de autenticación
+  * Sistema de logout
+
+**js/app.js**
+- Funcionalidad: Lógica principal de la aplicación
+- Tecnología: JavaScript ES6+ + APIs Web
+- Características:
+  * Registro y gestión de Service Worker
+  * Auto-actualización de la aplicación
+  * Botón de instalación PWA
+  * Escaneo de códigos QR con jsQR
+  * Acceso a cámara (MediaDevices API)
+  * Geolocalización GPS
+  * Guardado en base de datos MySQL
+  * Fallback a localStorage
+  * Visualización de registros
+
+### ARCHIVOS DE CONFIGURACIÓN
+
+**manifest.json**
+- Funcionalidad: Manifiesto de aplicación web
+- Tecnología: JSON estándar PWA
+- Características:
+  * Configuración de instalación
+  * Iconos de aplicación (192px, 512px)
+  * Modo de visualización standalone
+  * Colores de tema y fondo
+  * URL de inicio
+
+**sw.js (Service Worker)**
+- Funcionalidad: Cache y funcionalidad offline
+- Tecnología: JavaScript + Service Worker API
+- Características:
+  * Cache de recursos estáticos
+  * Estrategias de cache
+  * Funcionalidad offline
+  * Interceptación de requests
+  * Actualización automática
+
+### ARCHIVOS DE ESTILO
+
+**css/style.css**
+- Funcionalidad: Estilos y diseño visual
+- Tecnología: CSS3
+- Características:
+  * Diseño responsive
+  * Estilos para formularios
+  * Interfaz de usuario moderna
+  * Compatibilidad móvil
+
+### BACKEND Y BASE DE DATOS
+
+**server.py**
+- Funcionalidad: Servidor HTTP y API REST
+- Tecnología: Python 3.x + mysql-connector
+- Características:
+  * Servidor HTTP nativo de Python
+  * API REST para autenticación
+  * Endpoints para registro/login
+  * Gestión de autenticación biométrica
+  * CRUD de códigos QR escaneados
+  * Conexión a MySQL
+  * Headers CORS habilitados
+  * Manejo de errores
+
+**setup_mysql.sql**
+- Funcionalidad: Configuración de base de datos
+- Tecnología: SQL
+- Estado: Archivo vacío (pendiente de configuración)
+
+**requirements.txt**
+- Funcionalidad: Dependencias Python
+- Tecnología: pip requirements
+- Dependencias:
+  * mysql-connector-python
+
+### ARCHIVOS DE RECURSOS
+
+**images/icon-192.png & images/icon-512.png**
+- Funcionalidad: Iconos de la aplicación PWA
+- Tecnología: PNG
+- Especificaciones: 192x192px y 512x512px
+- Uso: Instalación y pantalla de inicio
+
+**qr_database.db**
+- Funcionalidad: Base de datos SQLite de respaldo
+- Tecnología: SQLite
+- Uso: Fallback cuando MySQL no está disponible
+
+### SCRIPTS DE AUTOMATIZACIÓN
+
+**setup.bat**
+- Funcionalidad: Script de instalación
+- Tecnología: Batch Windows
+- Propósito: Configuración automática del entorno
+
+**start-server.bat**
+- Funcionalidad: Script de inicio
+- Tecnología: Batch Windows
+- Propósito: Iniciar servidor Python automáticamente
+
+## FLUJO DE FUNCIONAMIENTO
+
+### 1. Autenticación
+1. Usuario accede a login.html
+2. Puede usar email/contraseña o huella dactilar
+3. auth.js valida credenciales con server.py
+4. server.py consulta MySQL para verificación
+5. Sesión se guarda en localStorage
+6. Redirección a index.html
+
+### 2. Registro Biométrico
+1. Usuario va a biometric.html
+2. WebAuthn API crea credenciales
+3. Credenciales se envían a server.py
+4. Se actualiza campo biometric_enabled en MySQL
+
+### 3. Escaneo QR
+1. app.js solicita acceso a cámara
+2. jsQR decodifica códigos en tiempo real
+3. Se obtiene geolocalización GPS
+4. Datos se envían a server.py
+5. server.py guarda en tabla qr_scans de MySQL
+
+### 4. PWA
+1. Service Worker cachea recursos
+2. Manifest permite instalación
+3. Funciona offline con cache
+4. Auto-actualización disponible
+
+## CARACTERÍSTICAS TÉCNICAS
+
+### Seguridad
+- Hash SHA256 para contraseñas
+- WebAuthn para biometría
+- Validación de entrada de datos
+- Headers CORS configurados
+
+### Performance
+- Service Worker para cache
+- Recursos optimizados
+- Carga asíncrona de JavaScript
+
+### Compatibilidad
+- Responsive design
+- APIs web modernas
+- Fallbacks para funcionalidades
+
+### Base de Datos
+- MySQL como principal
+- SQLite como fallback
+- Estructura relacional con usuarios y escaneos
+
+## ESTADO ACTUAL
+- ✅ Autenticación completa implementada
+- ✅ Biometría funcional con WebAuthn
+- ✅ Escaneo QR con geolocalización
+- ✅ PWA instalable y offline
+- ✅ Base de datos MySQL integrada
+- ⚠️ setup_mysql.sql pendiente de configuración
+- ⚠️ Posibles mejoras en seguridad (bcrypt)
+- ⚠️ UI/UX podría mejorarse
+
+## REQUISITOS DEL SISTEMA
+- Python 3.x
+- MySQL 8.0+
+- Navegador moderno con soporte para:
+  * WebAuthn API
+  * MediaDevices API
+  * Geolocation API
+  * Service Workers
+- HTTPS para producción (requerido por WebAuthn)

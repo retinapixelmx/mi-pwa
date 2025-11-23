@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurar Biométrica - Mi PWA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#2196F3">
+</head>
+<body>
+    <header>
+        <h1>Configurar Huella Dactilar</h1>
+    </header>
+    
+    <main>
+        <div id="user-info">
+            <p>Usuario: <span id="user-name"></span></p>
+        </div>
+        
+        <button id="register-biometric-btn">Registrar Huella Dactilar</button>
+        <button id="disable-biometric-btn" style="display: none;">Deshabilitar Huella</button>
+        
+        <div id="message"></div>
+        
+        <p><a href="index.html">Volver a la app</a></p>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Mostrar información del usuario
+        if (currentUser) {
+            document.getElementById('user-name').textContent = currentUser.nombre;
+            
+            if (currentUser.biometric_enabled) {
+                document.getElementById('register-biometric-btn').style.display = 'none';
+                document.getElementById('disable-biometric-btn').style.display = 'block';
+                document.getElementById('message').innerHTML = 'Huella dactilar ya configurada';
+            }
+        }
+        
+        // Registrar huella dactilar
+        document.getElementById('register-biometric-btn').addEventListener('click', () => {
+            if (currentUser) {
+                registerBiometric(currentUser.id);
+            }
+        });
+    </script>
+</body>
+</html>

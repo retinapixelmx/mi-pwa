@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin QR Database</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        button { padding: 10px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Administrador Base de Datos QR</h1>
+    <button onclick="loadData()">Cargar Registros</button>
+    <button onclick="clearData()">Limpiar Base de Datos</button>
+    
+    <div id="data"></div>
+    
+    <script>
+        function loadData() {
+            fetch('http://localhost:3000/api/qr')
+                .then(r => r.json())
+                .then(data => {
+                    let html = '<table><tr><th>ID</th><th>QR</th><th>Fecha/Hora</th><th>Latitud</th><th>Longitud</th></tr>';
+                    data.forEach(r => {
+                        html += `<tr><td>${r.id}</td><td>${r.qr}</td><td>${r.timestamp}</td><td>${r.latitude||'N/A'}</td><td>${r.longitude||'N/A'}</td></tr>`;
+                    });
+                    html += '</table>';
+                    document.getElementById('data').innerHTML = html;
+                });
+        }
+        
+        function clearData() {
+            if(confirm('¿Eliminar todos los registros?')) {
+                fetch('http://localhost:3000/api/clear', {method: 'DELETE'})
+                    .then(() => loadData());
+            }
+        }
+    </script>
+</body>
+</html>
